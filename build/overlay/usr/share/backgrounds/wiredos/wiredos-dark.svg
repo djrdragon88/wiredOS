@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1366" height="768" viewBox="0 0 1366 768">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b0e13"/>
+      <stop offset="0.65" stop-color="#10151d"/>
+      <stop offset="1" stop-color="#161c26"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.55">
+      <stop offset="0" stop-color="#2b3a4a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#2b3a4a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1366" height="768" fill="url(#bg)"/>
+  <rect width="1366" height="768" fill="url(#glow)"/>
+  <g stroke="#3d5266" stroke-opacity="0.35" stroke-width="1">
+    <line x1="0" y1="612" x2="1366" y2="612"/>
+    <line x1="0" y1="648" x2="1366" y2="648"/>
+    <line x1="0" y1="690" x2="1366" y2="690"/>
+  </g>
+  <g fill="#8fb3cc" fill-opacity="0.5">
+    <circle cx="1080" cy="150" r="2"/><circle cx="1140" cy="210" r="1.5"/>
+    <circle cx="990" cy="110" r="1.5"/><circle cx="260" cy="140" r="1.5"/>
+    <circle cx="330" cy="200" r="2"/><circle cx="180" cy="260" r="1.5"/>
+  </g>
+  <text x="683" y="392" text-anchor="middle" font-family="DejaVu Sans, sans-serif"
+        font-size="42" letter-spacing="14" fill="#c7d5e0" fill-opacity="0.85">WIREDOS</text>
+  <text x="683" y="428" text-anchor="middle" font-family="DejaVu Sans, sans-serif"
+        font-size="15" letter-spacing="4" fill="#7d93a8" fill-opacity="0.8">present day · present time</text>
+</svg>

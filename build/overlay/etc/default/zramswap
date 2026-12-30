@@ -1,0 +1,4 @@
+# WiredOS zram: 50% of RAM (2GB on this 4GB machine), zstd
+ALGO=zstd
+PERCENT=50
+PRIORITY=100

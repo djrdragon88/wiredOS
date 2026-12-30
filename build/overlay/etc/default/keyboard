@@ -1,0 +1,6 @@
+# WiredOS: Chromebook keyboard (model verified at build time; see README)
+XKBMODEL="chromebook"
+XKBLAYOUT="us"
+XKBVARIANT=""
+XKBOPTIONS=""
+BACKSPACE="guess"

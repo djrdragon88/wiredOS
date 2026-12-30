@@ -1,0 +1,3 @@
+# WiredOS: 16GB eMMC + Braswell VA-API (Chromium 156 feature names
+# verified in the shipped binary: AcceleratedVideoDecodeLinuxGL)
+export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --disk-cache-size=268435456 --media-cache-size=67108864 --enable-features=AcceleratedVideoDecodeLinuxGL --ignore-gpu-blocklist"

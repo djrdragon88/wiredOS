@@ -1,0 +1,40 @@
+#!/bin/sh
+# WiredOS live-only setup. Runs in the live session only (live-config);
+# nothing here is baked into an installed system.
+set -e
+LIVE_USER="user"
+
+# Graphical auto-login for the live session only
+mkdir -p /etc/lightdm/lightdm.conf.d
+cat > /etc/lightdm/lightdm.conf.d/99-wiredos-live-autologin.conf <<EOF
+[Seat:*]
+autologin-user=$LIVE_USER
+autologin-user-timeout=0
+user-session=xfce
+EOF
+
+# Desktop shortcuts: Chromium + installer (installer never auto-starts)
+DESK="/home/$LIVE_USER/Desktop"
+mkdir -p "$DESK"
+cat > "$DESK/chromium.desktop" <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Chromium
+Comment=Browse the web
+Exec=chromium %U
+Icon=chromium
+Terminal=false
+Categories=Network;WebBrowser;
+EOF
+cat > "$DESK/install-wiredos.desktop" <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Install WiredOS
+Comment=Install WiredOS to the internal drive (optional - live test first)
+Exec=calamares-install-debian
+Icon=calamares
+Terminal=false
+Categories=System;
+EOF
+chmod +x "$DESK"/*.desktop
+chown -R "$LIVE_USER:$LIVE_USER" "$DESK" 2>/dev/null || true
