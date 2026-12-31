@@ -1,0 +1,12 @@
+WiredOS 0.1.2 vendors Chromebook audio configuration files (config only,
+no installer scripts were run), with the owner's explicit approval:
+- WeirdTreeThing/alsa-ucm-conf-cros, standalone branch,
+  commit 109a49349d5a9cd1a3a3e42c88da67453bc35ce9
+  ucm2/ -> /usr/share/alsa/ucm2/, overrides/ -> /usr/share/alsa/ucm2/conf.d/
+  License: alsa-ucm-conf-cros-LICENSE (BSD-3-Clause)
+- WeirdTreeThing/chromebook-linux-audio,
+  commit 84b700e271145df82ae71d0497af11705a2bb166
+  conf/common/51-*.conf -> /etc/wireplumber/wireplumber.conf.d/
+  License: chromebook-linux-audio-LICENSE (BSD-3-Clause)
+Note: alsa-ucm-conf-cros has no chtrt5650 profile; the upstream
+alsa-ucm-conf chtrt5650 profile remains in place for SETZER.

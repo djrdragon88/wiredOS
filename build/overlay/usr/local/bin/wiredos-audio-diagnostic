@@ -1,0 +1,34 @@
+#!/bin/sh
+# WiredOS audio diagnostic: one click, no terminal needed.
+# Writes ~/wiredos-audio-report.txt and opens it in the text editor.
+OUT="$HOME/wiredos-audio-report.txt"
+{
+  echo "WiredOS audio report - $(date)"
+  echo "=== system ==="; uname -a; cat /etc/os-release 2>/dev/null | head -3
+  echo "=== kernel cmdline ==="; cat /proc/cmdline
+  echo "=== user/groups ==="; id
+  echo "=== /proc/asound/cards ==="; cat /proc/asound/cards 2>&1
+  echo "=== aplay -l ==="; aplay -l 2>&1
+  echo "=== arecord -l ==="; arecord -l 2>&1
+  echo "=== /dev/snd ==="; ls -l /dev/snd 2>&1
+  echo "=== ACPI audio devices ==="; ls /sys/bus/acpi/devices/ 2>/dev/null | grep -iE '10EC|8086|GOOG' 
+  echo "=== loaded snd modules ==="; lsmod | grep -iE '^snd|sof|sst'
+  echo "=== modprobe.d ==="; grep -R . /etc/modprobe.d/ 2>/dev/null
+  echo "=== firmware files ==="; ls -l /lib/firmware/intel/fw_sst_22a8.bin /lib/firmware/intel/sof/sof-cht.ri 2>&1; ls /lib/firmware/intel/sof-tplg/ 2>/dev/null | grep cht
+  echo "=== UCM cards ==="; alsaucm listcards 2>&1
+  echo "=== pactl info ==="; pactl info 2>&1
+  echo "=== pactl sinks/sources/cards ==="; pactl list short sinks 2>&1; pactl list short sources 2>&1; pactl list short cards 2>&1
+  echo "=== wpctl status ==="; wpctl status 2>&1
+  echo "=== audio user services: is-enabled ==="; systemctl --user is-enabled pipewire pipewire-pulse wireplumber pipewire.socket pipewire-pulse.socket dbus.socket 2>&1
+  echo "=== pipewire/pipewire-pulse/wireplumber/dbus user services ==="; systemctl --user --no-pager status pipewire pipewire-pulse wireplumber dbus 2>&1 | head -n 80
+  echo "=== user manager environment ==="; systemctl --user show-environment 2>&1 | grep -E 'DBUS|XDG|DISPLAY|PULSE'
+  echo "=== session/runtime ==="; echo "XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR DBUS_SESSION_BUS_ADDRESS=$DBUS_SESSION_BUS_ADDRESS"; ls -la "$XDG_RUNTIME_DIR" 2>&1 | head -n 30; ls -la "$XDG_RUNTIME_DIR/pulse" 2>&1
+  echo "=== loginctl ==="; loginctl 2>&1; loginctl show-session self 2>&1 | head -n 30
+  echo "=== kernel log (audio lines) ==="
+  { journalctl -k -b --no-pager 2>/dev/null || dmesg 2>/dev/null; } | grep -iE 'snd|sof|sst|rt5645|rt5650|10EC5650|808622A8|firmware.*(fail|load)|asoc' | tail -n 200
+  echo "=== wireplumber/pipewire journal ==="
+  journalctl --user -b --no-pager 2>/dev/null | grep -iE 'wireplumber|pipewire|alsa|ucm' | tail -n 100
+  echo "=== amixer (card 0/1) ==="; amixer -c 0 contents 2>&1 | head -n 60; amixer -c 1 contents 2>&1 | head -n 60
+} > "$OUT" 2>&1
+notify-send "Audio report saved" "Send the file wiredos-audio-report.txt from your home folder to Lain." 2>/dev/null
+mousepad "$OUT" >/dev/null 2>&1 &

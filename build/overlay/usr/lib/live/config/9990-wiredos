@@ -13,7 +13,7 @@ autologin-user-timeout=0
 user-session=xfce
 EOF
 
-# Desktop shortcuts: Chromium + installer (installer never auto-starts)
+# Desktop shortcuts: Chromium + installer + audio report (installer never auto-starts)
 DESK="/home/$LIVE_USER/Desktop"
 mkdir -p "$DESK"
 cat > "$DESK/chromium.desktop" <<'EOF'
@@ -33,6 +33,16 @@ Name=Install WiredOS
 Comment=Install WiredOS to the internal drive (optional - live test first)
 Exec=calamares-install-debian
 Icon=calamares
+Terminal=false
+Categories=System;
+EOF
+cat > "$DESK/wiredos-audio-diagnostic.desktop" <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Audio Report
+Comment=One click: saves a sound diagnostic file to send to Lain
+Exec=/usr/local/bin/wiredos-audio-diagnostic
+Icon=audio-card
 Terminal=false
 Categories=System;
 EOF
