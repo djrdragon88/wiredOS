@@ -1,5 +1,5 @@
 #!/bin/bash
-# WiredOS 0.1.1 for HP Chromebook 11 G5 (SETZER) - reproducible build, phase 1
+# WiredOS 0.1.2 for HP Chromebook 11 G5 (SETZER) - reproducible build, phase 1
 # Base: Debian 13 (trixie) amd64, official Debian repos only.
 # Method: mmdebstrap (host-side apt download + dpkg install into chroot),
 #         then configure.sh (overlay, initramfs) and make-iso.sh
@@ -15,7 +15,7 @@ PACKAGES="linux-image-amd64,initramfs-tools,iucode-tool,intel-microcode,\
 firmware-iwlwifi,firmware-misc-nonfree,firmware-intel-sound,firmware-sof-signed,\
 firmware-realtek,bluez-firmware,firmware-intel-graphics,\
 live-boot,live-config,live-config-systemd,user-setup,\
-systemd-sysv,dbus,dbus-x11,sudo,locales,keyboard-configuration,console-setup,\
+systemd-sysv,dbus,dbus-x11,dbus-user-session,sudo,locales,keyboard-configuration,console-setup,\
 xserver-xorg-core,xserver-xorg-input-libinput,xserver-xorg-video-intel,\
 x11-xserver-utils,xinit,xauth,\
 lightdm,lightdm-gtk-greeter,accountsservice,\

@@ -1,5 +1,27 @@
-# WiredOS 0.1.1 — for the HP Chromebook 11 G5 (SETZER)
+# WiredOS 0.1.2 — for the HP Chromebook 11 G5 (SETZER)
 
+> **0.1.2 fixes (audio):** 0.1.1 still had no sound / no output
+> device on the real G5, and Pavucontrol hung on "Establishing
+> connection to PulseAudio". Root-cause candidate found: the image
+> lacked `dbus-user-session`, so no user session bus existed for
+> PipeWire/WirePlumber (units were enabled, but WirePlumber needs
+> the session bus) — now added, with pipewire/pipewire-pulse/
+> wireplumber + sockets + dbus.socket explicitly enabled for all
+> users. Also: downstream Chromebook UCM profiles
+> (alsa-ucm-conf-cros, pinned commit, BSD-3 license kept in
+> /usr/share/doc/wiredos/) vendored over upstream UCM exactly as
+> chromebook-linux-audio does (note: it has no chtrt5650 profile,
+> so the upstream chtrt5650 profile remains for SETZER),
+> WirePlumber headroom/disable-pro-audio config, an
+> `alsactl init` oneshot service (non-blocking, failure ignored),
+> and a one-click **Audio Report** desktop icon that saves
+> ~/wiredos-audio-report.txt (aplay, modules, firmware, UCM,
+> pactl/wpctl, pipewire/pipewire-pulse/wireplumber/dbus user
+> service status, kernel audio log) to send back if sound still
+> fails. dsp_driver stays 2 (SST): SOF is not built in Debian's
+> kernel for Braswell, so dsp_driver=3 is a dead end.
+> Real-hardware sound is still unproven until tested.
+>
 > **0.1.1 fixes:** (1) adds `cracklib-runtime` (+ `wamerican`
 > wordlist) so password creation in the installer no longer fails
 > with "error loading dictionary"; (2) overrides Calamares' package
@@ -63,9 +85,11 @@ installer.
     `mesa-va-drivers`).
   - Audio: PipeWire + WirePlumber, Realtek RT5650 codec driver
     (`snd_soc_rt5645`, ACPI alias 10EC5650) and the SST machine driver,
-    with `snd-intel-dspcfg dsp_driver=2` (SST; 0.1 wrongly used
-    dsp_driver=1 legacy HDA, so no sound card appeared) for
-    Cherry Trail/Braswell, plus alsa-ucm-conf/alsa-topology-conf.
+    with `snd-intel-dspcfg dsp_driver=2` (SST) for
+    Cherry Trail/Braswell, alsa-ucm-conf/alsa-topology-conf plus
+    vendored alsa-ucm-conf-cros profiles, WirePlumber headroom
+    config, alsactl-init service, and dbus-user-session so the
+    PipeWire/WirePlumber user services get a session bus.
     **Audio is the least certain part** — see the test list.
   - `intel-microcode`, `firmware-misc-nonfree`, `firmware-intel-sound`,
     `firmware-sof-signed`, `firmware-realtek`, `bluez-firmware`.
@@ -102,7 +126,7 @@ Use a USB stick of **8GB or larger** (everything on it will be erased).
 2. At the MrChromebox/UEFI boot screen, open the boot menu
    (usually **Esc** at the boot logo, then choose the USB device;
    on some builds it's in the UEFI setup under Boot Manager).
-3. Choose **"WiredOS 0.1.1 - Live (test from USB, nothing installed)"**.
+3. Choose **"WiredOS 0.1.2 - Live (test from USB, nothing installed)"**.
 4. Wait for the desktop. First boot from USB can take a minute or two.
    You should land on the Xfce desktop already logged in, with
    Chromium and Install WiredOS icons. **Don't click Install yet** —
@@ -199,4 +223,4 @@ official repos only), `configure.sh` (overlay in `build/overlay/`),
 `make-iso.sh` (squashfs + GRUB UEFI/BIOS iso-hybrid). Package list in
 `packages.txt`.
 
-ISO: `wiredos-hp-chromebook-11-g5-0.1.1-amd64.iso` — see `SHA256SUMS`.
+ISO: `wiredos-hp-chromebook-11-g5-0.1.2-amd64.iso` — see `SHA256SUMS`.

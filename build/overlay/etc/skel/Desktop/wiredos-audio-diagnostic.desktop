@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Audio Report
+Comment=One click: saves a sound diagnostic file to send to Lain
+Exec=/usr/local/bin/wiredos-audio-diagnostic
+Icon=audio-card
+Terminal=false
+Categories=System;

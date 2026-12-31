@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 ROOT="$(cd .. && pwd)"
 CHROOT="$PWD/chroot"
 ISO_DIR="$PWD/iso"
-ISO_NAME="wiredos-hp-chromebook-11-g5-0.1.1-amd64.iso"
+ISO_NAME="wiredos-hp-chromebook-11-g5-0.1.2-amd64.iso"
 KVER="$(ls "$CHROOT/boot" | sed -n 's/^vmlinuz-//p' | sort -V | tail -1)"
 echo "kernel: $KVER"
 test -n "$KVER"
@@ -37,15 +37,15 @@ insmod all_video
 insmod gfxterm
 terminal_output gfxterm
 
-menuentry "WiredOS 0.1.1 - Live (test from USB, nothing installed)" {
+menuentry "WiredOS 0.1.2 - Live (test from USB, nothing installed)" {
     linux /live/vmlinuz $COMMON quiet loglevel=3
     initrd /live/initrd.img
 }
-menuentry "WiredOS 0.1.1 - Live with persistence (optional wiredos-persistence partition)" {
+menuentry "WiredOS 0.1.2 - Live with persistence (optional wiredos-persistence partition)" {
     linux /live/vmlinuz $COMMON persistence persistence-label=wiredos-persistence quiet loglevel=3
     initrd /live/initrd.img
 }
-menuentry "WiredOS 0.1.1 - Live, safe graphics (verbose, nomodeset)" {
+menuentry "WiredOS 0.1.2 - Live, safe graphics (verbose, nomodeset)" {
     linux /live/vmlinuz $COMMON nomodeset
     initrd /live/initrd.img
 }
@@ -83,7 +83,7 @@ cat "$CHROOT/usr/lib/grub/i386-pc/boot.img" "$PWD/core.img" \
 # --- ISO-hybrid ---
 xorriso -as mkisofs \
   -iso-level 3 -full-iso9660-filenames \
-  -volid "WIREDOS_0_1_1" \
+  -volid "WIREDOS_0_1_2" \
   -eltorito-boot boot/grub/i386-pc/eltorito.img \
   -eltorito-catalog boot/grub/boot.cat \
   -no-emul-boot -boot-load-size 4 -boot-info-table \

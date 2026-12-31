@@ -6,7 +6,7 @@ CHROOT="$PWD/chroot"
 
 # --- overlay files ---
 cp -a overlay/. "$CHROOT/"
-chmod +x "$CHROOT/usr/lib/live/config/9990-wiredos"
+chmod +x "$CHROOT/usr/lib/live/config/9990-wiredos" "$CHROOT/usr/local/bin/wiredos-audio-diagnostic"
 # Workspace dirs are 2770; the squashfs root and system dirs must be 755
 # or non-root users (live user, messagebus, lightdm) get permission denied.
 chmod 755 "$CHROOT" "$CHROOT/etc" "$CHROOT/usr" "$CHROOT/usr/share" "$CHROOT/usr/lib"
@@ -22,10 +22,10 @@ cat > "$CHROOT/etc/hosts" <<'EOF'
 ::1 localhost ip6-localhost ip6-loopback
 EOF
 cat > "$CHROOT/etc/os-release" <<'EOF'
-PRETTY_NAME="WiredOS 0.1.1 (based on Debian 13)"
+PRETTY_NAME="WiredOS 0.1.2 (based on Debian 13)"
 NAME="WiredOS"
-VERSION_ID="0.1.1"
-VERSION="0.1.1"
+VERSION_ID="0.1.2"
+VERSION="0.1.2"
 ID=wiredos
 ID_LIKE=debian
 HOME_URL="https://www.debian.org/"
@@ -88,8 +88,12 @@ options i915 enable_fbc=1
 EOF
 
 # --- services ---
-chroot "$CHROOT" systemctl enable NetworkManager bluetooth lightdm acpid zramswap 2>/dev/null || true
-chroot "$CHROOT" systemctl --global enable pipewire pipewire-pulse wireplumber 2>/dev/null || true
+chroot "$CHROOT" systemctl enable NetworkManager bluetooth lightdm acpid zramswap wiredos-alsactl-init 2>/dev/null || true
+# Audio user services must be enabled for every user (incl. live user):
+# pipewire + pipewire-pulse + wireplumber + their sockets + user dbus.
+# (0.1.1 lacked dbus-user-session, so no user session bus existed for
+# WirePlumber/PipeWire; Pavucontrol hung on "Establishing connection".)
+chroot "$CHROOT" systemctl --global enable pipewire pipewire-pulse wireplumber pipewire.socket pipewire-pulse.socket dbus.socket 2>/dev/null || true
 chroot "$CHROOT" systemctl set-default graphical.target 2>/dev/null || true
 
 # --- Calamares: WiredOS branding + fit a 16GB eMMC ---
@@ -106,8 +110,8 @@ if [ -d "$CHROOT/etc/calamares/branding/debian" ]; then
     -e 's/componentName:.*/componentName:   wiredos/' \
     -e 's/productName:.*/productName:         WiredOS/' \
     -e 's/shortProductName:.*/shortProductName:    WiredOS/' \
-    -e 's/versionedName:.*/versionedName:       WiredOS 0.1.1 (Debian 13 based)/' \
-    -e 's/shortVersionedName:.*/shortVersionedName:  WiredOS 0.1.1/' \
+    -e 's/versionedName:.*/versionedName:       WiredOS 0.1.2 (Debian 13 based)/' \
+    -e 's/shortVersionedName:.*/shortVersionedName:  WiredOS 0.1.2/' \
     -e 's/bootloaderEntryName:.*/bootloaderEntryName: WiredOS/' \
     -e 's|SidebarBackground:.*|SidebarBackground:    "#10151d"|' \
     -e 's|SidebarBackgroundCurrent:.*|SidebarBackgroundCurrent: "#1d2735"|' \
