@@ -1,0 +1,14 @@
+[Unit]
+Description=WiredOS: initialise ALSA sound card (alsactl init)
+Documentation=https://github.com/WeirdTreeThing/chromebook-linux-audio
+After=sound.target systemd-udev-settle.service
+Wants=sound.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+TimeoutStartSec=15
+ExecStart=-/usr/sbin/alsactl init
+
+[Install]
+WantedBy=multi-user.target
