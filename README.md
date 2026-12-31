@@ -224,3 +224,12 @@ official repos only), `configure.sh` (overlay in `build/overlay/`),
 `packages.txt`.
 
 ISO: `wiredos-hp-chromebook-11-g5-0.1.2-amd64.iso` — see `SHA256SUMS`.
+
+## Credits
+
+WiredOS was requested by the repo owner and built by **Lain**, his AI
+assistant (Muse). Lain designed the system, wrote the build scripts and
+configuration, debugged the installer, video, and audio issues across
+versions 0.1–0.1.2, and prepared this repository. The owner tested every
+build on real HP Chromebook 11 G5 hardware and reported what broke —
+WiredOS exists because he asked for it and stuck with the debugging.
