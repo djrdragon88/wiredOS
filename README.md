@@ -20,7 +20,8 @@
 > service status, kernel audio log) to send back if sound still
 > fails. dsp_driver stays 2 (SST): SOF is not built in Debian's
 > kernel for Braswell, so dsp_driver=3 is a dead end.
-> Real-hardware sound is still unproven until tested.
+> **Tested and installed on a real SETZER G5 on Dec 30, 2026:**
+> sound and Firefox video confirmed working on the hardware.
 >
 > **0.1.1 fixes:** (1) adds `cracklib-runtime` (+ `wamerican`
 > wordlist) so password creation in the installer no longer fails
@@ -90,7 +91,8 @@ installer.
     vendored alsa-ucm-conf-cros profiles, WirePlumber headroom
     config, alsactl-init service, and dbus-user-session so the
     PipeWire/WirePlumber user services get a session bus.
-    **Audio is the least certain part** — see the test list.
+    Sound output confirmed working on a real SETZER G5
+    (Dec 30, 2026); the internal mic is still not promised.
   - `intel-microcode`, `firmware-misc-nonfree`, `firmware-intel-sound`,
     `firmware-sof-signed`, `firmware-realtek`, `bluez-firmware`.
   - zram swap: 50% of RAM (≈2GB), zstd — no swap partition needed.
@@ -157,11 +159,9 @@ Please check these in the live session and report back what works:
       back/forward/refresh); Search key opens the app menu (Super)
 - [ ] **Touchpad:** move, tap-to-click, two-finger scroll,
       two-finger tap = right-click, physical click
-- [ ] **Sound out:** play something at **low volume first** (speakers),
-      then headphones if you have them. Note: Flex on this model is
-      reported to have broken internal sound/mic, so this check matters
-      — WiredOS may or may not do better; it is untested on real SETZER
-      hardware.
+- [x] **Sound out:** confirmed working on a real SETZER G5
+      (Dec 30, 2026). Still, play something at **low volume first**
+      on your own unit.
 - [ ] **Microphone:** record a few seconds (e.g. in Chromium's mic
       test or `arecord` via Pavucontrol's Input tab). A SETZER owner
       report on another distro found speakers/webcam worked but the
@@ -207,11 +207,12 @@ no longer maintained.
 
 ## Caveats
 
-- Built and boot-tested in QEMU (UEFI) only — **not yet tested on real
-  G5 hardware**. Wi-Fi/touchpad/keyboard drivers and firmware are
-  verified present in the image; only the live test proves them.
-- Audio (speakers/headphone/mic) is the most likely thing to need a
-  fix after the first test, based on SETZER owner reports.
+- **Tested and installed on a real SETZER G5 on Dec 30, 2026:**
+  Wi-Fi, keyboard, touchpad, Firefox video, and sound output all
+  confirmed working on the hardware.
+- The internal microphone is still not promised — a SETZER owner
+  report on another distro found speakers/webcam worked but the
+  internal mic did not.
 - No touchscreen on this unit, so none is configured or tested.
 - Chromium has no Widevine/Google Sync (chosen); DRM streaming
   services may refuse to play in it.
