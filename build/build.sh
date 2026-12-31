@@ -1,5 +1,5 @@
 #!/bin/bash
-# WiredOS 0.1 for HP Chromebook 11 G5 (SETZER) - reproducible build, phase 1
+# WiredOS 0.1.1 for HP Chromebook 11 G5 (SETZER) - reproducible build, phase 1
 # Base: Debian 13 (trixie) amd64, official Debian repos only.
 # Method: mmdebstrap (host-side apt download + dpkg install into chroot),
 #         then configure.sh (overlay, initramfs) and make-iso.sh
@@ -23,12 +23,12 @@ xfce4,xfce4-terminal,xfce4-power-manager,xfce4-notifyd,xfce4-pulseaudio-plugin,\
 xfce4-screenshooter,thunar,thunar-archive-plugin,mousepad,ristretto,xarchiver,\
 network-manager,network-manager-gnome,wpasupplicant,iw,\
 bluez,blueman,\
-pipewire,pipewire-pulse,pipewire-alsa,wireplumber,alsa-utils,pavucontrol,\
-chromium,fonts-dejavu-core,fonts-liberation2,fonts-noto-color-emoji,\
+pipewire,pipewire-pulse,pipewire-alsa,wireplumber,alsa-utils,alsa-ucm-conf,alsa-topology-conf,pavucontrol,\
+chromium,firefox-esr,fonts-dejavu-core,fonts-liberation2,fonts-noto-color-emoji,\
 mesa-va-drivers,i965-va-driver,libva2,vainfo,libgl1-mesa-dri,\
 mpv,gstreamer1.0-libav,gstreamer1.0-plugins-good,gstreamer1.0-pulseaudio,\
 calamares,calamares-settings-debian,grub-efi-amd64,grub-pc-bin,efibootmgr,os-prober,\
-zram-tools,upower,acpi,acpid,synaptic,packagekit,\
+zram-tools,upower,acpi,acpid,synaptic,packagekit,cracklib-runtime,wamerican,\
 xdg-utils,xdg-user-dirs,desktop-file-utils,hicolor-icon-theme,adwaita-icon-theme,\
 greybird-gtk-theme,elementary-xfce-icon-theme,\
 ca-certificates,curl,wget,gnupg,\

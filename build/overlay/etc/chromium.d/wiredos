@@ -1,3 +1,7 @@
-# WiredOS: 16GB eMMC + Braswell VA-API (Chromium 156 feature names
-# verified in the shipped binary: AcceleratedVideoDecodeLinuxGL)
-export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --disk-cache-size=268435456 --media-cache-size=67108864 --enable-features=AcceleratedVideoDecodeLinuxGL --ignore-gpu-blocklist"
+# WiredOS: 16GB eMMC cache caps only.
+# No VA-API / ignore-gpu-blocklist flags: Chromium >=116 dropped
+# libva-intel-driver (i965) support and Debian's i965 vaExportSurfaceHandle
+# fails in Chromium (bug 1153873), so forcing it only risks slow/broken
+# GPU paths on Braswell Gen8. Chromium software-decodes; Firefox ESR
+# (VA-API via i965) is the hardware-decoded video browser.
+export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --disk-cache-size=268435456 --media-cache-size=67108864"

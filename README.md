@@ -1,4 +1,16 @@
-# WiredOS 0.1 — for the HP Chromebook 11 G5 (SETZER)
+# WiredOS 0.1.1 — for the HP Chromebook 11 G5 (SETZER)
+
+> **0.1.1 fixes:** (1) adds `cracklib-runtime` (+ `wamerican`
+> wordlist) so password creation in the installer no longer fails
+> with "error loading dictionary"; (2) overrides Calamares' package
+> removal list to only packages actually in the image, so the
+> install no longer fails at the packages step (apt error 100 on
+> missing live-*-doc/live-tools/live-task-* packages);
+> (3) video: removed Chromium's forced VA-API/blocklist flags
+> (broken on Braswell i965) and added Firefox ESR with VA-API
+> H.264 decode for YouTube/video; (4) adds `alsa-ucm-conf` +
+> `alsa-topology-conf` (bytcr-rt5651/chtrt5650 UCM profiles were
+> missing — likely cause of no sound on the G5).
 
 A real, lightweight Linux desktop for the HP Chromebook 11 G5:
 regular G5 (board **SETZER**, not the EE/RELM), Celeron N3060, 4GB RAM,
@@ -20,17 +32,21 @@ installer.
 - **Desktop:** Xfce 4.20, LightDM, dark Greybird theme, quiet custom
   wallpaper. Live session auto-logs in (user `user`, password `live`
   if ever asked) — no terminal needed.
-- **Browser:** Chromium 156 (Debian package). Disk cache capped at
-  256MB so it can't eat the 16GB drive. VA-API hardware decode flags
-  enabled (`AcceleratedVideoDecodeLinuxGL`, verified against the
-  shipped binary) with the i965 VA driver for Braswell/HD Graphics 400.
-  Plain Chromium as chosen: **no Google Chrome, no Widevine, no Google
-  Sync** — Netflix/Spotify-type DRM streams won't play in Chromium.
+- **Browsers:** Chromium 156 (Debian package, disk cache capped at
+  256MB) and Firefox ESR. Plain Chromium as chosen: **no Google
+  Chrome, no Widevine, no Google Sync** — Netflix/Spotify-type DRM
+  streams won't play in Chromium. For video, use **Firefox ESR**:
+  Chromium dropped libva-intel-driver (i965) support in v116 and
+  Debian's i965 driver fails Chromium's surface export (bug 1153873),
+  while Firefox does VA-API hardware H.264 decode via i965. Firefox
+  is preset to prefer H.264 over VP9/AV1 (the h264ify approach, no
+  extension). Chromium is left with clean software decoding — no
+  forced VA-API/blocklist flags.
 - **Apps:** Thunar file manager, Mousepad text editor, Ristretto image
   viewer, mpv media player (hardware decode, safe fallback), Xfce
   Terminal, Synaptic graphical package manager, Pavucontrol sound
   settings, Blueman Bluetooth manager. No LibreOffice or other large
-  extras — installed size is about 2.7GB, leaving comfortable headroom
+  extras — installed size is about 3.0GB, leaving comfortable headroom
   on 16GB. A microSD card or USB stick is a good home for files/media.
 - **Hardware support baked in (no first-boot downloads needed):**
   - Wi-Fi: `firmware-iwlwifi` including `iwlwifi-7265D-29.ucode` for
@@ -47,7 +63,9 @@ installer.
     `mesa-va-drivers`).
   - Audio: PipeWire + WirePlumber, Realtek RT5650 codec driver
     (`snd_soc_rt5645`, ACPI alias 10EC5650) and the SST machine driver,
-    with `snd-intel-dspcfg dsp_driver=1` set for Cherry Trail/Braswell.
+    with `snd-intel-dspcfg dsp_driver=2` (SST; 0.1 wrongly used
+    dsp_driver=1 legacy HDA, so no sound card appeared) for
+    Cherry Trail/Braswell, plus alsa-ucm-conf/alsa-topology-conf.
     **Audio is the least certain part** — see the test list.
   - `intel-microcode`, `firmware-misc-nonfree`, `firmware-intel-sound`,
     `firmware-sof-signed`, `firmware-realtek`, `bluez-firmware`.
@@ -65,9 +83,10 @@ It does **not** hardware-decode HEVC, AV1, or (practically) VP9, which
 YouTube often serves by default — those fall back to software decoding
 on a 1.6GHz dual-core, so expect smooth **720p**, with 1080p only when
 the stream is H.264. If a video stutters, dropping it to 720p is the
-fix, not a fault. Check `chrome://gpu` in Chromium: "Video Decode"
-should say *Hardware accelerated*. mpv handles local files and direct
-streams well with the same hardware decoder.
+fix, not a fault. Use **Firefox ESR** for YouTube/video (hardware
+H.264 via VA-API/i965, preset to prefer H.264); Chromium
+software-decodes and will be slower at video. mpv handles local
+files and direct streams well with the same hardware decoder.
 
 ## Write the USB stick
 
@@ -83,7 +102,7 @@ Use a USB stick of **8GB or larger** (everything on it will be erased).
 2. At the MrChromebox/UEFI boot screen, open the boot menu
    (usually **Esc** at the boot logo, then choose the USB device;
    on some builds it's in the UEFI setup under Boot Manager).
-3. Choose **"WiredOS 0.1 - Live (test from USB, nothing installed)"**.
+3. Choose **"WiredOS 0.1.1 - Live (test from USB, nothing installed)"**.
 4. Wait for the desktop. First boot from USB can take a minute or two.
    You should land on the Xfce desktop already logged in, with
    Chromium and Install WiredOS icons. **Don't click Install yet** —
@@ -108,8 +127,8 @@ Please check these in the live session and report back what works:
 
 - [ ] Desktop appears, auto-logged in, panel icons visible
 - [ ] **Wi-Fi:** click the network icon in the panel, join your network
-- [ ] **Chromium:** opens, loads a page, plays a 720p video smoothly;
-      `chrome://gpu` shows hardware video decode
+- [ ] **Browsers:** Chromium opens/loads pages; **Firefox ESR**
+      plays a 720p YouTube video smoothly (hardware H.264)
 - [ ] **Keyboard:** normal typing; top row (brightness, volume, mute,
       back/forward/refresh); Search key opens the app menu (Super)
 - [ ] **Touchpad:** move, tap-to-click, two-finger scroll,
@@ -145,7 +164,7 @@ Only after the live test looks good:
    or a terminal and run updates (`sudo apt update && sudo apt upgrade`
    — or Synaptic's Reload / Mark All Upgrades), then you're set.
 
-Estimated installed size ≈2.7GB of 16GB, before your files and updates.
+Estimated installed size ≈3.0GB of 16GB, before your files and updates.
 
 ## Background: firmware (already done on this machine — do not redo)
 
@@ -180,4 +199,4 @@ official repos only), `configure.sh` (overlay in `build/overlay/`),
 `make-iso.sh` (squashfs + GRUB UEFI/BIOS iso-hybrid). Package list in
 `packages.txt`.
 
-ISO: `wiredos-hp-chromebook-11-g5-0.1-amd64.iso` — see `SHA256SUMS`.
+ISO: `wiredos-hp-chromebook-11-g5-0.1.1-amd64.iso` — see `SHA256SUMS`.

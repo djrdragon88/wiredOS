@@ -22,10 +22,10 @@ cat > "$CHROOT/etc/hosts" <<'EOF'
 ::1 localhost ip6-localhost ip6-loopback
 EOF
 cat > "$CHROOT/etc/os-release" <<'EOF'
-PRETTY_NAME="WiredOS 0.1 (based on Debian 13)"
+PRETTY_NAME="WiredOS 0.1.1 (based on Debian 13)"
 NAME="WiredOS"
-VERSION_ID="0.1"
-VERSION="0.1"
+VERSION_ID="0.1.1"
+VERSION="0.1.1"
 ID=wiredos
 ID_LIKE=debian
 HOME_URL="https://www.debian.org/"
@@ -76,10 +76,11 @@ vo=gpu
 ytdl=no
 EOF
 
-# --- audio: Cherry Trail / Braswell RT5650 needs the legacy SST DSP driver ---
+# --- audio: Cherry Trail / Braswell RT5650 needs the SST DSP driver ---
+# dsp_driver: 1=legacy HDA (wrong here, no card), 2=SST, 3=SOF
 cat > "$CHROOT/etc/modprobe.d/wiredos-audio.conf" <<'EOF'
 # HP Chromebook 11 G5 (SETZER): Realtek RT5650 on Intel SST (Cherry Trail)
-options snd-intel-dspcfg dsp_driver=1
+options snd-intel-dspcfg dsp_driver=2
 EOF
 cat > "$CHROOT/etc/modprobe.d/wiredos.conf" <<'EOF'
 blacklist pcspkr
@@ -105,8 +106,8 @@ if [ -d "$CHROOT/etc/calamares/branding/debian" ]; then
     -e 's/componentName:.*/componentName:   wiredos/' \
     -e 's/productName:.*/productName:         WiredOS/' \
     -e 's/shortProductName:.*/shortProductName:    WiredOS/' \
-    -e 's/versionedName:.*/versionedName:       WiredOS 0.1 (Debian 13 based)/' \
-    -e 's/shortVersionedName:.*/shortVersionedName:  WiredOS 0.1/' \
+    -e 's/versionedName:.*/versionedName:       WiredOS 0.1.1 (Debian 13 based)/' \
+    -e 's/shortVersionedName:.*/shortVersionedName:  WiredOS 0.1.1/' \
     -e 's/bootloaderEntryName:.*/bootloaderEntryName: WiredOS/' \
     -e 's|SidebarBackground:.*|SidebarBackground:    "#10151d"|' \
     -e 's|SidebarBackgroundCurrent:.*|SidebarBackgroundCurrent: "#1d2735"|' \
